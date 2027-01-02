@@ -53,8 +53,9 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
-      - name: Audit locked dependencies
-        run: npm audit --audit-level=high
+      - name: Audit locked dependencies once
+        if: matrix.node == '24.x'
+        run: npm audit --package-lock-only --audit-level=high
 
       - name: Run checks and production build
         run: npm run check
